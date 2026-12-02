@@ -86,7 +86,7 @@ namespace WebApplication38.Controllers
             if (string.IsNullOrWhiteSpace(eq.Title) ||
                 string.IsNullOrWhiteSpace(eq.Category) ||
                 string.IsNullOrWhiteSpace(eq.SerialNumber) ||
-                eq.PricePerDay >= 0)
+                eq.PricePerDay <= 0)
                 return BadRequest(ApiResponse<Equipment>
                     .Fail("Не все поля заполнены"));
 
@@ -121,7 +121,7 @@ namespace WebApplication38.Controllers
             if (string.IsNullOrWhiteSpace(updated.Title) ||
                 string.IsNullOrWhiteSpace(updated.Category) ||
                 string.IsNullOrWhiteSpace(updated.SerialNumber) ||
-                updated.PricePerDay >= 0)
+                updated.PricePerDay <= 0)
                 return BadRequest(ApiResponse<Equipment>
                     .Fail("Не все поля заполнены"));
 
@@ -169,7 +169,7 @@ namespace WebApplication38.Controllers
                     .Fail("Устройство уже арендовано"));
 
             if (string.IsNullOrEmpty(rentReq.Renter) ||
-                0 > rentReq.Days || rentReq.Days < 31)
+                0 > rentReq.Days || rentReq.Days > 31)
                 return BadRequest(ApiResponse<Equipment>
                     .Fail("Некорректно введены данные ИЛИ Не все поля заполнены"));
 
