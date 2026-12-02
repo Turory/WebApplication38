@@ -209,7 +209,7 @@ namespace WebApplication38.Controllers
             EquipmentStorage.Save(eqs);
 
             return Ok(ApiResponse<Equipment>
-                .Ok(eq, "Устройство возвращено"));
+                .Ok(null, "Устройство возвращено"));
         }
 
         [HttpGet("statistics")]
