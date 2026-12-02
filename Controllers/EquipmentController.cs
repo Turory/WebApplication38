@@ -88,7 +88,7 @@ namespace WebApplication38.Controllers
                 string.IsNullOrWhiteSpace(eq.SerialNumber) ||
                 eq.PricePerDay <= 0)
                 return BadRequest(ApiResponse<Equipment>
-                    .Fail("Не все поля заполнены"));
+                    .Fail("Некорректно введены данные ИЛИ Не все поля заполнены"));
 
             if (eqs.Any(x => x.SerialNumber == eq.SerialNumber))
                 return Conflict(ApiResponse<Equipment>
@@ -123,7 +123,7 @@ namespace WebApplication38.Controllers
                 string.IsNullOrWhiteSpace(updated.SerialNumber) ||
                 updated.PricePerDay <= 0)
                 return BadRequest(ApiResponse<Equipment>
-                    .Fail("Не все поля заполнены"));
+                    .Fail("Некорректно введены данные ИЛИ Не все поля заполнены"));
 
             eq.Title = updated.Title;
             eq.Category = updated.Category;

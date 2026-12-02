@@ -8,7 +8,7 @@
         public string SerialNumber { get; set; } = string.Empty;
         public decimal PricePerDay { get; set; }
         public bool IsRented { get; set; }
-        public string Renter { get; set; }
+        public string Renter { get; set; } = "";
         public int RentalDays { get; set; }
     }
 }
